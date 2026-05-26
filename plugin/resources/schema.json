@@ -1,0 +1,339 @@
+{
+  "type": "object",
+  "properties": {
+    "data": {
+      "type": "object",
+      "properties": {
+        "all": {
+          "type": "boolean",
+          "default": true
+        },
+        "collections": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "default": []
+        }
+      }
+    },
+    "view": {
+      "type": "object",
+      "properties": {
+        "fit": {
+          "type": "boolean",
+          "default": true
+        },
+        "lat": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90,
+          "default": 51.2
+        },
+        "lng": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180,
+          "default": 10.4
+        },
+        "zoom": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20,
+          "default": 5.2
+        },
+        "pitch": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 70,
+          "default": 0
+        },
+        "bearing": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180,
+          "default": 0
+        }
+      }
+    },
+    "colors": {
+      "type": "object",
+      "properties": {
+        "land": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "default": "#f4f2ec"
+        },
+        "nature": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "default": "#dfe5d3"
+        },
+        "water": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "default": "#b9ced6"
+        },
+        "building": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "default": "#e4dfd3"
+        },
+        "road": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "default": "#ffffff"
+        },
+        "highway": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "default": "#ffd9a8"
+        },
+        "outline": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "default": "#d8d2c4"
+        },
+        "border": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "default": "#a39c8c"
+        },
+        "label": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "default": "#3b382f"
+        },
+        "halo": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "default": "#faf9f5"
+        }
+      }
+    },
+    "layers": {
+      "type": "object",
+      "properties": {
+        "labels": {
+          "type": "boolean",
+          "default": true
+        },
+        "roadLabels": {
+          "type": "boolean",
+          "default": true
+        },
+        "pois": {
+          "type": "boolean",
+          "default": false
+        },
+        "borders": {
+          "type": "boolean",
+          "default": true
+        },
+        "rail": {
+          "type": "boolean",
+          "default": true
+        },
+        "buildings": {
+          "type": "string",
+          "enum": [
+            "off",
+            "flat",
+            "3d"
+          ],
+          "default": "flat"
+        }
+      }
+    },
+    "marker": {
+      "type": "object",
+      "properties": {
+        "shape": {
+          "type": "string",
+          "enum": [
+            "pin",
+            "circle",
+            "dot",
+            "image"
+          ],
+          "default": "pin"
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 12,
+          "maximum": 96,
+          "default": 38
+        },
+        "byCollection": {
+          "type": "boolean",
+          "default": true
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "default": "#ff4a1c"
+        },
+        "icon": {
+          "type": "boolean",
+          "default": true
+        },
+        "iconColor": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "default": "#ffffff"
+        },
+        "image": {
+          "type": "string",
+          "format": "uri",
+          "default": ""
+        },
+        "cluster": {
+          "type": "boolean",
+          "default": true
+        },
+        "clusterColor": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "default": "#14130f"
+        },
+        "clusterText": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "default": "#ffffff"
+        }
+      }
+    },
+    "ui": {
+      "type": "object",
+      "properties": {
+        "background": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "default": "#ffffff"
+        },
+        "text": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "default": "#14130f"
+        },
+        "accent": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "default": "#c2370f"
+        },
+        "accentText": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "default": "#ffffff"
+        },
+        "radius": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32,
+          "default": 12
+        },
+        "fontSize": {
+          "type": "integer",
+          "minimum": 12,
+          "maximum": 20,
+          "default": 15
+        },
+        "shadow": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "properties": {
+        "height": {
+          "type": "integer",
+          "minimum": 240,
+          "maximum": 1200,
+          "default": 560
+        },
+        "heightMobile": {
+          "type": "integer",
+          "minimum": 200,
+          "maximum": 900,
+          "default": 380
+        },
+        "panel": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right"
+          ],
+          "default": "left"
+        },
+        "panelWidth": {
+          "type": "integer",
+          "minimum": 240,
+          "maximum": 520,
+          "default": 340
+        },
+        "radius": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 48,
+          "default": 14
+        }
+      }
+    },
+    "features": {
+      "type": "object",
+      "properties": {
+        "list": {
+          "type": "boolean",
+          "default": true
+        },
+        "search": {
+          "type": "boolean",
+          "default": true
+        },
+        "filter": {
+          "type": "boolean",
+          "default": true
+        },
+        "popup": {
+          "type": "boolean",
+          "default": true
+        },
+        "route": {
+          "type": "string",
+          "enum": [
+            "off",
+            "link",
+            "map"
+          ],
+          "default": "map"
+        },
+        "locate": {
+          "type": "boolean",
+          "default": true
+        },
+        "zoom": {
+          "type": "boolean",
+          "default": true
+        },
+        "fullscreen": {
+          "type": "boolean",
+          "default": true
+        },
+        "scale": {
+          "type": "boolean",
+          "default": false
+        },
+        "cooperative": {
+          "type": "boolean",
+          "default": true
+        },
+        "consent": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    }
+  }
+}
