@@ -1,0 +1,690 @@
+@import 'tailwindcss';
+@source "./";
+@plugin 'tailwindcss-animate';
+
+@custom-variant dark (&:is([data-nmaps-theme=dark], [data-nmaps-theme=dark] *));
+
+/* The interface language of nasty.codes products, taken over from NCanvas: warm paper and ink with one
+   ember signal colour, light and dark. Keep the tokens the same in both projects. */
+
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/instrument-sans-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./fonts/instrument-sans-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url('./fonts/instrument-sans-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('./fonts/bricolage-grotesque-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 600 800;
+  font-display: swap;
+  src: url('./fonts/bricolage-grotesque-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/jetbrains-mono-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url('./fonts/jetbrains-mono-500.woff2') format('woff2');
+}
+/* --- Light: paper and ink ---------------------------------------------- */
+:root,
+[data-nmaps-theme='light'] {
+  color-scheme: light;
+
+  /* Canvas and surfaces. `surface` is the page (paper); `bg` is what sits on
+     it (cards, tables, panels, inputs, dialogs); `bg-muted` is a fill inside
+     that (active rows, code, skeletons). */
+  --color-surface: #f4f2ec;
+  --color-bg: #faf9f5;
+  --color-bg-subtle: #efece5;
+  --color-bg-muted: #e6e2d8;
+  --color-background: var(--color-bg);
+  --color-card: var(--color-bg);
+  --color-muted: var(--color-bg-muted);
+
+  /* Ink */
+  --color-fg: #14130f;
+  --color-fg-muted: rgba(20, 19, 15, 0.64);
+  --color-fg-subtle: rgba(20, 19, 15, 0.5);
+  --color-foreground: var(--color-fg);
+  --color-card-foreground: var(--color-fg);
+  --color-muted-foreground: var(--color-fg-muted);
+  --color-on-surface-variant: var(--color-fg-muted);
+
+  /* Lines. `border` is the visible line, `border-subtle` the hairline
+     between rows, `border-strong` the line that must be found (outline
+     buttons, focused frames). */
+  --color-border: rgba(20, 19, 15, 0.14);
+  --color-border-subtle: rgba(20, 19, 15, 0.09);
+  --color-border-strong: rgba(20, 19, 15, 0.34);
+  --color-input: var(--color-border);
+  --color-grid: rgba(20, 19, 15, 0.06);
+
+  /* The inverted pair: primary buttons, active segments, tooltips. */
+  --color-ink: #14130f;
+  --color-ink-foreground: #f4f2ec;
+
+  /* Ember: the one signal colour — focus, selection, markers, the hover of a
+     primary button. Text in the accent uses `accent-text`, a deeper ember
+     that reads at 4.5:1 on paper. */
+  --color-accent: #ff4a1c;
+  --color-accent-hover: #e43c11;
+  --color-accent-foreground: #14130f;
+  --color-accent-subtle: rgba(255, 74, 28, 0.12);
+  --color-accent-text: #c2370f;
+  --color-primary: var(--color-accent);
+  --color-primary-foreground: var(--color-accent-foreground);
+  --color-ring: var(--color-accent);
+  --color-secondary: var(--color-ink);
+  --color-secondary-foreground: var(--color-ink-foreground);
+
+  /* Status */
+  --color-success: #1f7a4d;
+  --color-success-subtle: rgba(31, 122, 77, 0.11);
+  --color-warning: #a3580f;
+  --color-warning-subtle: rgba(182, 101, 26, 0.13);
+  --color-danger: #c8321f;
+  --color-danger-foreground: #fff7f2;
+  --color-error: var(--color-danger);
+  --color-error-subtle: rgba(200, 50, 31, 0.1);
+  --color-info: #0f6f8f;
+  --color-info-subtle: rgba(15, 111, 143, 0.1);
+  --color-neutral: var(--color-fg-subtle);
+
+  --color-scrim: rgba(20, 19, 15, 0.42);
+
+  --shadow-xs: 0 1px 0 0 rgba(20, 19, 15, 0.04);
+  --shadow-sm: 0 1px 0 0 rgba(20, 19, 15, 0.05), 0 1px 2px rgba(20, 19, 15, 0.04);
+  --shadow-md: 0 1px 0 0 rgba(20, 19, 15, 0.06), 0 18px 50px -30px rgba(20, 19, 15, 0.35);
+  --shadow-lg: 0 0 0 1px rgba(20, 19, 15, 0.08), 0 30px 70px -30px rgba(20, 19, 15, 0.45);
+  --shadow-xl: 0 0 0 1px rgba(20, 19, 15, 0.08), 0 40px 90px -40px rgba(20, 19, 15, 0.5);
+  --shadow-nmaps-sm: var(--shadow-sm);
+  --shadow-nmaps-md: var(--shadow-md);
+  --shadow-nmaps-lg: var(--shadow-lg);
+  --shadow-accent: none;
+  --shadow-accent-hover: none;
+  --ring-accent: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-accent);
+
+}
+
+/* --- Dark: off-black and bone ------------------------------------------ */
+[data-nmaps-theme='dark'] {
+  color-scheme: dark;
+
+  --color-surface: #0c0c0b;
+  --color-bg: #141412;
+  --color-bg-subtle: #1b1a17;
+  --color-bg-muted: #2a2824;
+  --color-background: var(--color-bg);
+  --color-card: var(--color-bg);
+  --color-muted: var(--color-bg-muted);
+
+  --color-fg: #ede9df;
+  --color-fg-muted: rgba(237, 233, 223, 0.62);
+  --color-fg-subtle: rgba(237, 233, 223, 0.46);
+  --color-foreground: var(--color-fg);
+  --color-card-foreground: var(--color-fg);
+  --color-muted-foreground: var(--color-fg-muted);
+  --color-on-surface-variant: var(--color-fg-muted);
+
+  --color-border: rgba(237, 233, 223, 0.14);
+  --color-border-subtle: rgba(237, 233, 223, 0.09);
+  --color-border-strong: rgba(237, 233, 223, 0.36);
+  --color-input: var(--color-border);
+  --color-grid: rgba(237, 233, 223, 0.05);
+
+  --color-ink: #ede9df;
+  --color-ink-foreground: #0c0c0b;
+
+  --color-accent: #ff6a3d;
+  --color-accent-hover: #ff8560;
+  --color-accent-foreground: #14130f;
+  --color-accent-subtle: rgba(255, 106, 61, 0.16);
+  --color-accent-text: #ff6a3d;
+  --color-primary: var(--color-accent);
+  --color-primary-foreground: var(--color-accent-foreground);
+  --color-ring: var(--color-accent);
+  --color-secondary: var(--color-ink);
+  --color-secondary-foreground: var(--color-ink-foreground);
+
+  --color-success: #5fc48f;
+  --color-success-subtle: rgba(95, 196, 143, 0.14);
+  --color-warning: #e6a04a;
+  --color-warning-subtle: rgba(230, 160, 74, 0.14);
+  --color-danger: #f0705c;
+  --color-danger-foreground: #0c0c0b;
+  --color-error: var(--color-danger);
+  --color-error-subtle: rgba(240, 112, 92, 0.14);
+  --color-info: #5cc3da;
+  --color-info-subtle: rgba(92, 195, 218, 0.14);
+  --color-neutral: var(--color-fg-subtle);
+
+  --color-scrim: rgba(0, 0, 0, 0.6);
+
+  --shadow-xs: 0 1px 0 0 rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 0 0 1px rgba(237, 233, 223, 0.05), 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 0 0 1px rgba(237, 233, 223, 0.07), 0 30px 70px -40px rgba(0, 0, 0, 0.9);
+  --shadow-lg: 0 0 0 1px rgba(237, 233, 223, 0.09), 0 50px 100px -40px rgba(0, 0, 0, 0.9);
+  --shadow-xl: 0 0 0 1px rgba(237, 233, 223, 0.09), 0 50px 100px -40px rgba(0, 0, 0, 0.95);
+  --shadow-nmaps-sm: var(--shadow-sm);
+  --shadow-nmaps-md: var(--shadow-md);
+  --shadow-nmaps-lg: var(--shadow-lg);
+  --ring-accent: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-accent);
+
+}
+
+/* --- Scale (theme independent) ---------------------------------------- */
+:root {
+  --font-sans: 'Instrument Sans', 'Helvetica Neue', Arial, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Helvetica Neue', Arial, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Product type scale: dense but never cramped. `base` is the reading
+     size of the product. */
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.875rem;
+  --text-lg: 1rem;
+  --text-xl: 1.125rem;
+  --text-2xl: 1.375rem;
+  --text-3xl: 1.75rem;
+  --text-4xl: 2.25rem;
+
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.6;
+  --tracking-tight: -0.02em;
+  --tracking-display: -0.035em;
+  --tracking-wide: 0.025em;
+  --tracking-wider: 0.05em;
+  --tracking-mono: 0.12em;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-xl: 22px;
+  --radius-full: 9999px;
+  /* The nasty.codes signet: a square with 22 % corners (avatars, monograms). */
+  --radius-signet: 22%;
+
+  /* Control heights: the page control, the toolbar control, the dense
+     control of builders and inspectors. */
+  --control-md: 2.25rem;
+  --control-sm: 2rem;
+  --control-xs: 1.75rem;
+
+  /* Shell */
+  --shell-header: 3.5rem;
+  --shell-sidebar: 15rem;
+  --shell-sidebar-rail: 3.5rem;
+
+  --scrollbar-width: 15px;
+  --duration-fast: 160ms;
+  --duration-normal: 320ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* =========================================================================
+   Tailwind theme mapping
+   ========================================================================= */
+@theme inline {
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
+  --color-card: var(--color-card);
+  --color-card-foreground: var(--color-card-foreground);
+  --color-popover: var(--color-bg);
+  --color-popover-foreground: var(--color-fg);
+  --color-primary: var(--color-primary);
+  --color-primary-foreground: var(--color-primary-foreground);
+  --color-secondary: var(--color-secondary);
+  --color-secondary-foreground: var(--color-secondary-foreground);
+  --color-muted: var(--color-muted);
+  --color-muted-foreground: var(--color-muted-foreground);
+  --color-accent: var(--color-accent);
+  --color-accent-foreground: var(--color-accent-foreground);
+  --color-destructive: var(--color-danger);
+  --color-destructive-foreground: var(--color-danger-foreground);
+  --color-border: var(--color-border);
+  --color-input: var(--color-input);
+  --color-ring: var(--color-ring);
+  --color-success: var(--color-success);
+  --color-warning: var(--color-warning);
+  --color-info: var(--color-info);
+  --color-neutral: var(--color-neutral);
+  --color-ink: var(--color-ink);
+  --color-ink-foreground: var(--color-ink-foreground);
+  --color-surface: var(--color-surface);
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+  --text-2xs: var(--text-2xs);
+  --text-2xs--line-height: 1;
+  --text-xs: var(--text-xs);
+  --text-xs--line-height: 1.35;
+  --text-sm: var(--text-sm);
+  --text-sm--line-height: 1.5;
+  --text-base: var(--text-base);
+  --text-base--line-height: 1.5;
+  --text-lg: var(--text-lg);
+  --text-lg--line-height: 1.45;
+  --text-xl: var(--text-xl);
+  --text-xl--line-height: 1.35;
+  --text-2xl: var(--text-2xl);
+  --text-2xl--line-height: 1.2;
+  --text-3xl: var(--text-3xl);
+  --text-3xl--line-height: 1.15;
+  --text-4xl: var(--text-4xl);
+  --text-4xl--line-height: 1.1;
+  --tracking-mono: var(--tracking-mono);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
+  --shadow-2xl: var(--shadow-xl);
+  --ease-out: var(--ease-out);
+}
+
+/* The product's default line colour, for an element that draws a border
+   without naming a colour. It lives in the base layer, after Tailwind's
+   preflight (which would leave `currentColor`), so every border utility
+   (`border-[var(--color-accent)]`, a checked radio, an outline button) and
+   every component class still wins over it — an unlayered rule beat them
+   all and turned every declared border colour into this one. */
+@layer base {
+  * {
+    border-color: var(--color-border-subtle);
+  }
+
+  /* Headlines are set in the display face — page titles, card and dialog
+     titles, section headings, the docs. A form drawn on the Form Studio's
+     canvas wears its website's theme instead. */
+  :where(h1, h2, h3, h4) {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+}
+
+html,
+body,
+#nmaps {
+  height: 100%;
+}
+#nmaps {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-surface);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-accent-foreground);
+}
+
+/* One focus ring for the whole product. Components that draw their own
+   ring opt out with `focus-visible:outline-none`. */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+/* A dialog surface receives focus programmatically so keyboard users are
+   inside it; it is not a control and must not wear the control's ring. */
+[role='dialog']:focus-visible,
+[data-radix-popper-content-wrapper]:focus-visible {
+  outline: none;
+}
+/* A control that draws its own ring (`focus-visible:ring-*`, `focus:ring-*`:
+   inputs, selects, switches) does not wear the outline as well. The rule
+   above is unlayered, so a `focus-visible:outline-none` utility alone cannot
+   take it away, and inputs showed two rings. */
+[class*='focus-visible:ring-']:focus-visible,
+[class*='focus:ring-']:focus-visible {
+  outline: none;
+}
+
+/* Thin, quiet scrollbars on everything that scrolls inside a page. The page
+   itself — the document and a screen's <main> — keeps the platform's. */
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-strong) transparent;
+  }
+  html, body, main {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+}
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-strong) transparent;
+}
+
+/* =========================================================================
+   Product vocabulary — the few classes the screens share
+   ========================================================================= */
+@layer components {
+  /* A mono label that classifies: eyebrows, table heads, badges, kbd. */
+  .mono-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    font-weight: 500;
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  /* Preflight resets the case of a button; inside a label it keeps the label's. */
+  .mono-label :where(button) {
+    text-transform: inherit;
+  }
+
+
+  /* --- Buttons ----------------------------------------------------------
+     Every button is a pill with a mono label, as on nasty.codes. */
+  .neo-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: var(--control-md);
+    padding: 0 1rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: var(--radius-full);
+    border: 1px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    text-decoration: none;
+    user-select: none;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+    outline: none;
+  }
+  .neo-btn > svg {
+    flex: none;
+    width: 0.9375rem;
+    height: 0.9375rem;
+  }
+  .neo-btn:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  .neo-btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  .neo-btn:disabled,
+  .neo-btn[aria-disabled='true'] {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  /* Primary: the ink slab. Hover turns it ember. */
+  .neo-btn--primary {
+    background: var(--color-ink);
+    color: var(--color-ink-foreground);
+    border-color: var(--color-ink);
+  }
+  .neo-btn--primary:hover {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-accent-foreground);
+  }
+
+  /* Accent: ember at rest, for the one action a screen is about
+     (Publish, Save in a builder header). */
+  .neo-btn--accent {
+    background: var(--color-accent);
+    color: var(--color-accent-foreground);
+    border-color: var(--color-accent);
+  }
+  .neo-btn--accent:hover {
+    background: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+  }
+
+  /* Secondary / outline: a line that fills with ink on hover. */
+  .neo-btn--secondary,
+  .neo-btn--outline {
+    background: transparent;
+    color: var(--color-fg);
+    border-color: var(--color-border-strong);
+  }
+  .neo-btn--secondary:hover,
+  .neo-btn--outline:hover {
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-ink-foreground);
+  }
+  .neo-btn--outline[aria-pressed='true'],
+  .neo-btn--outline[data-state='open'],
+  .neo-btn--outline[data-active='true'] {
+    border-color: var(--color-fg);
+  }
+
+  .neo-btn--ghost {
+    background: transparent;
+    color: var(--color-fg-muted);
+  }
+  .neo-btn--ghost:hover {
+    background: var(--color-bg-muted);
+    color: var(--color-fg);
+  }
+  .neo-btn--ghost[aria-pressed='true'],
+  .neo-btn--ghost[data-state='open'],
+  .neo-btn--ghost[data-active='true'] {
+    background: var(--color-bg-muted);
+    color: var(--color-fg);
+  }
+
+  .neo-btn--danger {
+    background: var(--color-danger);
+    color: var(--color-danger-foreground);
+    border-color: var(--color-danger);
+  }
+  .neo-btn--danger:hover {
+    filter: brightness(0.92);
+  }
+
+  /* A link reads as text: the sentence's own face and case. */
+  .neo-btn--link {
+    background: transparent;
+    color: var(--color-accent-text);
+    padding: 0;
+    height: auto;
+    border: 0;
+    border-radius: 0;
+    font-family: inherit;
+    font-size: inherit;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+  .neo-btn--link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .neo-btn--sm {
+    height: var(--control-sm);
+    padding: 0 0.875rem;
+  }
+  .neo-btn--xs {
+    height: var(--control-xs);
+    padding: 0 0.625rem;
+    font-size: 0.625rem;
+    letter-spacing: 0.08em;
+    gap: 0.375rem;
+  }
+  .neo-btn--xs > svg,
+  .neo-btn--sm > svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+  .neo-btn--lg {
+    height: 3rem;
+    padding: 0 1.5rem;
+    letter-spacing: 0.12em;
+  }
+  .neo-btn--icon {
+    width: var(--control-md);
+    padding: 0;
+  }
+  .neo-btn--icon.neo-btn--sm {
+    width: var(--control-sm);
+  }
+  .neo-btn--icon.neo-btn--xs {
+    width: var(--control-xs);
+  }
+
+  /* --- Range ------------------------------------------------------------ */
+  .range {
+    display: block;
+    width: 100%;
+    height: 1rem;
+    cursor: pointer;
+    appearance: none;
+    background: linear-gradient(var(--color-border-strong), var(--color-border-strong)) center / 100% 2px no-repeat;
+  }
+  .range::-webkit-slider-thumb {
+    appearance: none;
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: var(--radius-full);
+    background: var(--color-accent);
+  }
+  .range::-moz-range-thumb {
+    width: 0.875rem;
+    height: 0.875rem;
+    border: 0;
+    border-radius: var(--radius-full);
+    background: var(--color-accent);
+  }
+
+  /* --- Badges ----------------------------------------------------------- */
+  /* A badge classifies, so it is a mono label in a pill. */
+  .neo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    height: 1.25rem;
+    padding: 0 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1;
+    white-space: nowrap;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-border);
+    background: transparent;
+    color: var(--color-fg-muted);
+  }
+  .neo-badge--success {
+    background: var(--color-success-subtle);
+    color: var(--color-success);
+    border-color: transparent;
+  }
+  .neo-badge--warning {
+    background: var(--color-warning-subtle);
+    color: var(--color-warning);
+    border-color: transparent;
+  }
+  .neo-badge--error {
+    background: var(--color-error-subtle);
+    color: var(--color-danger);
+    border-color: transparent;
+  }
+  .neo-badge--accent {
+    background: var(--color-accent-subtle);
+    color: var(--color-accent-text);
+    border-color: transparent;
+  }
+  .neo-badge--info {
+    background: var(--color-info-subtle);
+    color: var(--color-info);
+    border-color: transparent;
+  }
+  .neo-badge--ink {
+    background: var(--color-ink);
+    color: var(--color-ink-foreground);
+    border-color: var(--color-ink);
+  }
+  .neo-badge--dot::before {
+    content: '';
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: var(--radius-full);
+    background: currentColor;
+  }
+
+}
+
+/* Motion respects the platform preference everywhere in the product. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
