@@ -1,4 +1,5 @@
-build/
+build/*
+!build/.gitkeep
 node_modules/
 plugin/dist/
 .dev/
