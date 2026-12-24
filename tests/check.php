@@ -26,6 +26,7 @@ $embedded = static function (int $id): ?array {
 
     return $html->next_tag(['class_name' => 'nmaps']) ? json_decode((string) $html->get_attribute('data-nmaps'), true) : null;
 };
+$config = static fn (): array => (new ReflectionMethod(NMaps\Admin::class, 'config'))->invoke(null, 'en');
 $collections = $maps = [];
 
 // Nobody without the right reads or writes, places that are hidden from visitors least of all.
@@ -33,7 +34,9 @@ wp_set_current_user(0);
 foreach (['GET /data', 'POST /maps', 'PUT /places/1', 'DELETE /collections/1'] as $route) {
     $check("visitor: {$route}", 401, $api(...explode(' ', $route))->get_status());
 }
+$check('others do not see the versions of the server', [NMAPS_VERSION, false], [$config()['version'], isset($config()['system'])]);
 wp_set_current_user(get_users(['role' => 'administrator', 'number' => 1])[0]->ID);
+$check('administrators see the versions of the server', PHP_VERSION, $config()['system']['php'] ?? null);
 
 try {
     // Text comes back as it was typed, and markup never survives.

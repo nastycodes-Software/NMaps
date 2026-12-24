@@ -1,6 +1,7 @@
 /** The frame of every ordinary screen, after the app shell of NCanvas: the areas in a bar on top, then the head of the page and its content. */
 import type { ReactNode } from 'react';
 import type { LucideIcon } from 'lucide-react';
+import { MadeBy, Support } from '@/components/Credits';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { t, type Key } from '@/lib/i18n';
 
@@ -18,10 +19,14 @@ export function AppShell({ route, focus, children }: { route: string; focus: boo
               <a key={href} href={href} aria-current={href === (route === '#/places' ? route : '#/') ? 'page' : undefined} className="inline-flex shrink-0 items-center whitespace-nowrap border-y-2 border-transparent text-sm font-medium text-[var(--color-fg-muted)] outline-none transition-colors hover:text-[var(--color-fg)] focus-visible:text-[var(--color-fg)] focus-visible:underline aria-[current=page]:border-b-[var(--color-accent)] aria-[current=page]:text-[var(--color-fg)]">{t(label)}</a>
             ))}
           </nav>
-          <ThemeToggle />
+          <div className="flex shrink-0 items-center gap-1">
+            <Support />
+            <ThemeToggle />
+          </div>
         </div>
       )}
       <main className={focus ? 'flex min-h-0 flex-1 flex-col' : 'min-h-0 flex-1 overflow-y-auto'}>{children}</main>
+      {!focus && <MadeBy />}
     </div>
   );
 }

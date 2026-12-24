@@ -28,6 +28,20 @@ const de = {
   'Tablet': 'Tablet',
   'Phone': 'Handy',
 
+  // Credits and version
+  'Version {version}': 'Version {version}',
+  'About NMaps': 'Über NMaps',
+  'Version': 'Version',
+  'Build': 'Build',
+  '{commit}, with local changes': '{commit}, mit lokalen Änderungen',
+  'Date': 'Datum',
+  'License': 'Lizenz',
+  'Copied': 'Kopiert',
+  'Copy details': 'Angaben kopieren',
+  'Made by {name}': 'Entwickelt von {name}',
+  'Support NMaps': 'NMaps unterstützen',
+  'Buy me a coffee': 'Spendier mir einen Kaffee',
+
   // Overview
   'Maps': 'Karten',
   'Places': 'Orte',

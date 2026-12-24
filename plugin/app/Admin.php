@@ -68,16 +68,24 @@ final class Admin
             echo '<link rel="stylesheet" href="' . esc_url($base . $css) . '">';
         }
         echo '</head><body><div id="nmaps"></div>';
-        wp_print_inline_script_tag('window.nmaps=' . wp_json_encode([
-            'rest' => esc_url_raw(rest_url('nmaps/v1')),
-            'nonce' => wp_create_nonce('wp_rest'),
-            'lang' => $language,
-            'services' => Plugin::services(),
-        ], JSON_HEX_TAG | JSON_HEX_AMP) . ';');
+        wp_print_inline_script_tag('window.nmaps=' . wp_json_encode(self::config($language), JSON_HEX_TAG | JSON_HEX_AMP) . ';');
         // The canvas of the editor is the script visitors get.
         wp_print_script_tag(['src' => $base . 'map.js?ver=' . filemtime(dirname(__DIR__) . '/dist/map.js')]);
         wp_print_script_tag(['type' => 'module', 'src' => $base . $entry['file']]);
         echo '</body></html>';
         exit;
+    }
+
+    /** @return array<string, mixed> */
+    private static function config(string $language): array
+    {
+        return [
+            'rest' => esc_url_raw(rest_url('nmaps/v1')),
+            'nonce' => wp_create_nonce('wp_rest'),
+            'lang' => $language,
+            'services' => Plugin::services(),
+            'version' => NMAPS_VERSION,
+            ...(current_user_can('manage_options') ? ['system' => ['wordpress' => get_bloginfo('version'), 'php' => PHP_VERSION]] : []),
+        ];
     }
 }

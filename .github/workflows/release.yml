@@ -37,6 +37,8 @@ jobs:
       - run: npm --prefix web ci --no-audit --no-fund
       - run: bin/check.sh
       - run: bin/build.sh
+        env:
+          NMAPS_BUILD: ${{ github.run_number }}
       - name: Publish
         run: |
           options=(--target "$GITHUB_SHA" --title "NMaps $VERSION" --generate-notes)

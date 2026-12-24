@@ -101,3 +101,5 @@ There are no tests of the interface yet. Before a release, click through this on
 3. Commit. Run `bin/check.sh --site`, `bin/build.sh` and the round above.
 4. Push, and start the workflow "Release" on GitHub (Actions > Release > Run workflow). It builds the
    ZIP and publishes it as the release `v<version>`, before 1.0 as a pre-release.
+   The dialog behind the version at the bottom of the interface shows the number of this build and its
+   commit.

@@ -8,8 +8,8 @@ interface WpMediaFrame {
 
 declare global {
   interface Window {
-    /** What `NMaps\Admin::app()` hands to the interface. */
-    nmaps: { rest: string; nonce: string; lang: 'de' | 'en'; services: Services };
+    /** What `NMaps\Admin::config()` hands to the interface, `system` to administrators only. */
+    nmaps: { rest: string; nonce: string; lang: 'de' | 'en'; services: Services; version: string; system?: { wordpress: string; php: string } };
     /** The map script visitors get (`src/map`), loaded before the interface. */
     NMaps: { mount(host: HTMLElement, data: MapData, hooks?: Hooks): MapView };
     /** On the WordPress screen around this document (`resources/admin.js`). */
