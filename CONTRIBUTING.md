@@ -8,7 +8,7 @@ This page is about what a change has to fulfil.
 1. Start a branch from `main`.
 2. Extend `tests/check.php` if the change contains a rule: a right, a condition, a conversion.
 3. Update the documentation. New filters belong in [docs/PHP-API.md](docs/PHP-API.md).
-4. Add new texts in English and German.
+4. Add new texts in English and German. Run `bin/i18n.sh` if they are in PHP.
 5. Run `bin/check.sh --site`.
 6. Look at the changed screens in light, dark, and at the width of a phone.
 

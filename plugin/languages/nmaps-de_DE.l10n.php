@@ -1,21 +1,2 @@
 <?php
-/* German texts of the PHP part. The interface and the map have theirs in web/src/lib/i18n.ts and web/src/map/text.ts. */
-return ['domain' => 'nmaps', 'language' => 'de_DE', 'messages' => [
-    'Choose a collection for this place.' => 'Wähle eine Sammlung für diesen Ort.',
-    'Collections' => 'Sammlungen',
-    'Load map' => 'Karte laden',
-    'Maps' => 'Karten',
-    'NMaps needs JavaScript.' => 'NMaps braucht JavaScript.',
-    'NMaps: there is no map with the number %d. Only editors see this message.' => 'NMaps: Es gibt keine Karte mit der Nummer %d. Diesen Hinweis sehen nur Redakteure.',
-    'Open' => 'Öffnen',
-    'Places' => 'Orte',
-    'The interface of NMaps has not been built. Run bin/build.sh.' => 'Die Oberfläche von NMaps wurde noch nicht gebaut. Führe bin/build.sh aus.',
-    'The map could not be loaded.' => 'Die Karte konnte nicht geladen werden.',
-    'The map is loaded from an external service, which receives your IP address.' => 'Die Karte wird von einem externen Dienst geladen, der dabei deine IP-Adresse erhält.',
-    'The position of this place is not valid.' => 'Die Position dieses Ortes ist ungültig.',
-    'This entry no longer exists.' => 'Diesen Eintrag gibt es nicht mehr.',
-    'Untitled collection' => 'Sammlung ohne Namen',
-    'Untitled map' => 'Karte ohne Namen',
-    'Untitled place' => 'Ort ohne Namen',
-    'You are not allowed to open NMaps.' => 'Du darfst NMaps nicht öffnen.',
-]];
+return ['domain'=>'nmaps','plural-forms'=>'nplurals=2; plural=(n != 1);','language'=>'de_DE','project-id-version'=>'NMaps','pot-creation-date'=>'','po-revision-date'=>'','messages'=>['Choose a collection for this place.'=>'Wähle eine Sammlung für diesen Ort.','Collections'=>'Sammlungen','Load map'=>'Karte laden','Maps'=>'Karten','NMaps needs JavaScript.'=>'NMaps braucht JavaScript.','NMaps: there is no map with the number %d. Only editors see this message.'=>'NMaps: Es gibt keine Karte mit der Nummer %d. Diesen Hinweis sehen nur Redakteure.','Open'=>'Öffnen','Places'=>'Orte','The interface of NMaps has not been built. Run bin/build.sh.'=>'Die Oberfläche von NMaps wurde noch nicht gebaut. Führe bin/build.sh aus.','The map could not be loaded.'=>'Die Karte konnte nicht geladen werden.','The map is loaded from an external service, which receives your IP address.'=>'Die Karte wird von einem externen Dienst geladen, der dabei deine IP-Adresse erhält.','The position of this place is not valid.'=>'Die Position dieses Ortes ist ungültig.','This entry no longer exists.'=>'Diesen Eintrag gibt es nicht mehr.','Untitled collection'=>'Sammlung ohne Namen','Untitled map'=>'Karte ohne Namen','Untitled place'=>'Ort ohne Namen','You are not allowed to open NMaps.'=>'Du darfst NMaps nicht öffnen.','NMaps'=>'NMaps','https://github.com/nastycodes-Software/NMaps'=>'https://github.com/nastycodes-Software/NMaps','Maps in your own style, with your own places: dealers, locations or anything else. A visual editor, search, filters and route planning, embedded with a shortcode.'=>'Karten im eigenen Stil mit eigenen Orten: Händler, Standorte oder alles andere. Mit visuellem Editor, Suche, Filtern und Routenplanung, eingebunden per Shortcode.','nasty.codes Software'=>'nasty.codes Software','https://nasty.codes'=>'https://nasty.codes']];

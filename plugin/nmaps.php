@@ -1,10 +1,11 @@
 <?php
+
 /**
  * Plugin Name:       NMaps
- * Plugin URI:        https://nasty.codes
+ * Plugin URI:        https://github.com/nastycodes-Software/NMaps
  * Description:       Maps in your own style, with your own places: dealers, locations or anything else. A visual editor, search, filters and route planning, embedded with a shortcode.
  * Version:           0.1.0
- * Requires at least: 6.5
+ * Requires at least: 6.6
  * Requires PHP:      8.2
  * Author:            nasty.codes Software
  * Author URI:        https://nasty.codes
@@ -12,6 +13,8 @@
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       nmaps
  * Domain Path:       /languages
+ *
+ * @package NMaps
  */
 
 declare(strict_types=1);

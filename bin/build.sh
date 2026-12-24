@@ -28,7 +28,8 @@ zip="$ROOT/build/nmaps-$version.zip"
 same_version() {
     grep -qF "const NMAPS_VERSION = '$version';" "$ROOT/plugin/nmaps.php" \
         && grep -qF "\"version\": \"$version\"" "$ROOT/web/package.json" \
-        || { echo "The header of nmaps.php says $version. NMAPS_VERSION or package.json says something else."; return 1; }
+        && grep -qxF "Stable tag: $version" "$ROOT/plugin/readme.txt" \
+        || { echo "The header of nmaps.php says $version. NMAPS_VERSION, package.json or readme.txt says something else."; return 1; }
 }
 # The licenses of everything the compiled interface contains.
 licenses() {
@@ -38,7 +39,7 @@ licenses() {
         echo '== Fonts'
         cat "$ROOT/web/src/fonts/OFL.txt" || return 1
         while read -r folder; do
-            name="$(node -p 'const p = require(process.argv[1]); `${p.name} ${p.version} (${p.license})`' "$folder/package.json")" || return 1
+            name="$(node -p 'const p = require(process.argv[1]); if (!p.license) throw new Error(`${p.name} has no license`); `${p.name} ${p.version} (${p.license})`' "$folder/package.json")" || return 1
             printf '\n== %s\n' "$name"
             find "$folder" -maxdepth 1 -iname 'licen[sc]e*' -exec cat {} +
         done <<< "$packages"

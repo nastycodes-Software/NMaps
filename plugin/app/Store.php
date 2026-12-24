@@ -142,6 +142,7 @@ final class Store
             'orderby' => 'title',
             'order' => 'ASC',
             'no_found_rows' => true,
+            // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- By id, over the indexes of WordPress.
         ] + ($collections === null ? [] : ['tax_query' => [['taxonomy' => self::COLLECTION, 'terms' => $collections]]]));
         update_post_thumbnail_cache($query);
 
@@ -218,6 +219,7 @@ final class Store
             if (!get_term($id, self::COLLECTION) instanceof \WP_Term) {
                 return self::missing();
             }
+            // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- By id, and only when a collection is deleted.
             foreach (get_posts(['post_type' => self::PLACE, 'post_status' => 'any', 'numberposts' => -1, 'fields' => 'ids', 'tax_query' => [['taxonomy' => self::COLLECTION, 'terms' => $id]]]) as $place) {
                 wp_delete_post($place, true);
             }

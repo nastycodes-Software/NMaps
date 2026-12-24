@@ -1,0 +1,111 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: NMaps\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: \n"
+"Language: de_DE\n"
+"X-Domain: nmaps\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: app/Store.php:179
+msgid "Choose a collection for this place."
+msgstr "Wähle eine Sammlung für diesen Ort."
+
+#: app/Store.php:24
+msgid "Collections"
+msgstr "Sammlungen"
+
+#: app/Front.php:55
+msgid "Load map"
+msgstr "Karte laden"
+
+#: app/Admin.php:28
+#: app/Store.php:22
+msgid "Maps"
+msgstr "Karten"
+
+#: app/Admin.php:24
+msgid "NMaps needs JavaScript."
+msgstr "NMaps braucht JavaScript."
+
+#. translators: %d: number of the map in the shortcode
+#: app/Front.php:23
+#, php-format
+msgid "NMaps: there is no map with the number %d. Only editors see this message."
+msgstr "NMaps: Es gibt keine Karte mit der Nummer %d. Diesen Hinweis sehen nur Redakteure."
+
+#: app/Admin.php:15
+msgid "Open"
+msgstr "Öffnen"
+
+#: app/Admin.php:29
+#: app/Store.php:23
+msgid "Places"
+msgstr "Orte"
+
+#: app/Admin.php:23
+msgid "The interface of NMaps has not been built. Run bin/build.sh."
+msgstr "Die Oberfläche von NMaps wurde noch nicht gebaut. Führe bin/build.sh aus."
+
+#: app/Front.php:52
+msgid "The map could not be loaded."
+msgstr "Die Karte konnte nicht geladen werden."
+
+#: app/Front.php:55
+msgid "The map is loaded from an external service, which receives your IP address."
+msgstr "Die Karte wird von einem externen Dienst geladen, der dabei deine IP-Adresse erhält."
+
+#: app/Store.php:184
+msgid "The position of this place is not valid."
+msgstr "Die Position dieses Ortes ist ungültig."
+
+#: app/Store.php:245
+msgid "This entry no longer exists."
+msgstr "Diesen Eintrag gibt es nicht mehr."
+
+#: app/Store.php:107
+msgid "Untitled collection"
+msgstr "Sammlung ohne Namen"
+
+#: app/Store.php:44
+msgid "Untitled map"
+msgstr "Karte ohne Namen"
+
+#: app/Store.php:193
+msgid "Untitled place"
+msgstr "Ort ohne Namen"
+
+#: app/Admin.php:57
+msgid "You are not allowed to open NMaps."
+msgstr "Du darfst NMaps nicht öffnen."
+
+#. Plugin Name of the plugin
+#: nmaps.php
+msgid "NMaps"
+msgstr "NMaps"
+
+#. Plugin URI of the plugin
+#: nmaps.php
+msgid "https://github.com/nastycodes-Software/NMaps"
+msgstr "https://github.com/nastycodes-Software/NMaps"
+
+#. Description of the plugin
+#: nmaps.php
+msgid "Maps in your own style, with your own places: dealers, locations or anything else. A visual editor, search, filters and route planning, embedded with a shortcode."
+msgstr "Karten im eigenen Stil mit eigenen Orten: Händler, Standorte oder alles andere. Mit visuellem Editor, Suche, Filtern und Routenplanung, eingebunden per Shortcode."
+
+#. Author of the plugin
+#: nmaps.php
+msgid "nasty.codes Software"
+msgstr "nasty.codes Software"
+
+#. Author URI of the plugin
+#: nmaps.php
+msgid "https://nasty.codes"
+msgstr "https://nasty.codes"

@@ -17,7 +17,7 @@ final class Admin
 
     public static function menu(): void
     {
-        $icon = 'data:image/svg+xml;base64,' . base64_encode('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="black"><path fill-rule="evenodd" d="M10 1a7 7 0 0 0-7 7c0 5 7 11 7 11s7-6 7-11a7 7 0 0 0-7-7ZM7 5v6h1.4V7.7l3.2 3.3H13V5h-1.4v3.3L8.4 5H7Z"/></svg>');
+        $icon = 'data:image/svg+xml;base64,' . base64_encode('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="black"><path d="M32 42.75L51 23.75L60 32.75L32 60.75L4 32.75L13 23.75ZM32 37.8L22.1 27.9A14 14 0 1 1 41.9 27.9Z"/></svg>');
         $screen = static function (): void {
             echo self::entry() === null
                 ? '<div class="wrap"><p>' . esc_html__('The interface of NMaps has not been built. Run bin/build.sh.', 'nmaps') . '</p></div>'
@@ -61,14 +61,18 @@ final class Admin
         header('X-Frame-Options: SAMEORIGIN');
         $base = plugins_url('dist/', NMAPS_FILE);
         $language = str_starts_with(get_user_locale(), 'de') ? 'de' : 'en';
-        echo '<!doctype html><html lang="' . esc_attr($language) . '" data-nmaps-theme="light"><head>'
-            // Before the first paint, so a dark screen never flashes.
-            . wp_get_inline_script_tag('document.documentElement.dataset.nmapsTheme=parent.document.documentElement.dataset.nmapsTheme||"light"') . '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NMaps</title>';
+        echo '<!doctype html><html lang="' . esc_attr($language) . '" data-nmaps-theme="light"><head>';
+        // Before the first paint, so a dark screen never flashes.
+        wp_print_inline_script_tag('document.documentElement.dataset.nmapsTheme=parent.document.documentElement.dataset.nmapsTheme||"light"');
+        echo '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NMaps</title>';
         foreach ($entry['css'] ?? [] as $css) {
-            echo '<link rel="stylesheet" href="' . esc_url($base . $css) . '">';
+            wp_enqueue_style($css, $base . $css, [], NMAPS_VERSION);
         }
+        wp_print_styles($entry['css'] ?? []);
         echo '</head><body><div id="nmaps"></div>';
         wp_print_inline_script_tag('window.nmaps=' . wp_json_encode(self::config($language), JSON_HEX_TAG | JSON_HEX_AMP) . ';');
+        // The React of WordPress, which dist/ is built against (web/vite.config.ts).
+        wp_print_scripts(['react', 'react-dom', 'react-jsx-runtime']);
         // The canvas of the editor is the script visitors get.
         wp_print_script_tag(['src' => $base . 'map.js?ver=' . filemtime(dirname(__DIR__) . '/dist/map.js')]);
         wp_print_script_tag(['type' => 'module', 'src' => $base . $entry['file']]);
