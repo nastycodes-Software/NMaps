@@ -31,12 +31,22 @@ $collections = $maps = [];
 
 // Nobody without the right reads or writes, places that are hidden from visitors least of all.
 wp_set_current_user(0);
-foreach (['GET /data', 'POST /maps', 'PUT /places/1', 'DELETE /collections/1'] as $route) {
+foreach (['GET /data', 'POST /maps', 'POST /ai/address', 'POST /ai/places', 'PUT /places/1', 'DELETE /collections/1'] as $route) {
     $check("visitor: {$route}", 401, $api(...explode(' ', $route))->get_status());
 }
 $check('others do not see the versions of the server', [NMAPS_VERSION, false], [$config()['version'], isset($config()['system'])]);
 wp_set_current_user(get_users(['role' => 'administrator', 'number' => 1])[0]->ID);
 $check('administrators see the versions of the server', PHP_VERSION, $config()['system']['php'] ?? null);
+
+// The AI is not asked here. What it may answer is checked instead.
+$schema = ['type' => 'object', 'properties' => ['queries' => ['type' => 'array', 'items' => ['type' => 'string']]], 'required' => ['queries'], 'additionalProperties' => false];
+$check('answer in a code block', ['queries' => ['Kiel']], NMaps\Ai::read("Sure:\n```json\n{\"queries\": [\"Kiel\"]}\n```", $schema));
+foreach (['no JSON', '{"queries": [["Kiel"]]}', '{"other": []}', '{"queries": ['] as $text) {
+    $check("unusable answer: {$text}", true, is_wp_error(NMaps\Ai::read($text, $schema)));
+}
+$row = static fn (string $phone, string $address = 'Holm 1, Kiel'): array => ['name' => 'A <b>x</b>', 'address' => $address, 'description' => '', 'field_0' => $phone];
+$check('made-up numbers and places without address are dropped', [['A x', 'Holm 1, Kiel', '', '0431 / 12-3'], ['A x', 'Holm 1, Kiel', '', '']], NMaps\Assistant::rows([$row('0431 / 12-3'), $row('0431 999'), $row('', '')], ['field_0'], 'A x, Tel. 0431 123'));
+$check('empty text', 422, $api('POST', '/ai/places', ['text' => ' '])->get_status());
 
 try {
     // Text comes back as it was typed, and markup never survives.

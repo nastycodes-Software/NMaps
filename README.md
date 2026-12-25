@@ -28,6 +28,9 @@ A visual editor, search, filters and route planning, embedded with one shortcode
 - Collections, each with its own colour, icon and fields, such as opening hours.
 - Import from CSV files, for example from Excel. Missing coordinates are looked up, and uncertain
   addresses stay hidden until you have checked them.
+- With the AI of WordPress 7.0 or later: paste any text, such as an e-mail or a contact page, and get
+  its places. Addresses with mistakes, or only described, are found too. Works with
+  [Ollama](https://wordpress.org/plugins/ai-provider-for-ollama/) on your own computer.
 
 **Website**
 

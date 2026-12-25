@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Building2, ChevronRight, EyeOff, FileUp, ImagePlus, Loader2, MapPinPlus, Plus, Search, Settings2, Shapes, Store, Trash2, X } from 'lucide-react';
+import { Building2, ChevronRight, EyeOff, FileUp, ImagePlus, Loader2, MapPinPlus, Plus, Search, Settings2, Shapes, Sparkles, Store, Trash2, X } from 'lucide-react';
 import { PaneHead, PaneTitle } from '@/components/Chrome';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { ColorField } from '@/components/controls';
@@ -14,7 +14,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { toast } from '@/components/ui/sonner';
 import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
+import { interpret } from '@/lib/ai';
 import { message, request, type Everything } from '@/lib/api';
+import { isMatch } from '@/lib/csv';
 import { host, pickImage } from '@/lib/host';
 import { t, type Key } from '@/lib/i18n';
 import { PRESETS } from '@/lib/presets';
@@ -306,6 +308,20 @@ function Loaded({ data, open, id: opened }: { data: Everything } & Opening) {
 function useAddress(onFound: (found: Found) => void) {
   const [busy, setBusy] = useState(false);
   const [found, setFound] = useState<Found[]>([]);
+  /** What was asked for, while the geocoder has only guessed at it. */
+  const [unsure, setUnsure] = useState('');
+  async function ask(text: string) {
+    setBusy(true);
+    setUnsure('');
+    try {
+      const results = await interpret(text, 5);
+      setFound(results);
+      if (results.length === 0) toast.error(t('This address was not found.'));
+    } catch (error) {
+      toast.error(message(error));
+    }
+    setBusy(false);
+  }
   return {
     busy,
     async search(text: string) {
@@ -313,7 +329,9 @@ function useAddress(onFound: (found: Found) => void) {
       setBusy(true);
       try {
         const results = await geocode(host.services.geocoder, text, host.lang, undefined, 5);
+        if (results.length === 0 && host.ai) return void ask(text);
         setFound(results);
+        setUnsure(host.ai && !results.some(({ label }) => isMatch(text, label)) ? text : '');
         if (results.length === 0) toast.error(t('This address was not found.'));
       } catch {
         toast.error(t('The address search does not answer.'));
@@ -326,6 +344,7 @@ function useAddress(onFound: (found: Found) => void) {
         {found.map((entry, index) => (
           <li key={index}><button type="button" onClick={() => { setFound([]); onFound(entry); }} className="w-full rounded-[var(--radius-sm)] px-2 py-1.5 text-left text-[13px] hover:bg-[var(--color-bg-muted)]">{entry.label}</button></li>
         ))}
+        {unsure && <li className="mt-1 border-t border-[var(--color-border)] pt-1"><button type="button" disabled={busy} onClick={() => void ask(unsure)} className="flex w-full items-center gap-2 rounded-[var(--radius-sm)] px-2 py-1.5 text-left text-[13px] hover:bg-[var(--color-bg-muted)]"><Sparkles className="size-3.5 shrink-0" aria-hidden />{t('Not listed? Search with AI')}</button></li>}
       </ul>
     ),
   };
@@ -412,8 +431,8 @@ function CollectionInspector({ collection, set, onImport, onDelete }: { collecti
           </div>
         </Section>
         <Section title={t('Import')}>
-          <Hint>{t('Take over a list of places from a CSV file.')}</Hint>
-          <Button variant="outline" size="sm" onClick={onImport}><FileUp />{t('Import CSV')}</Button>
+          <Hint>{t(host.ai ? 'Take over a list of places from a CSV file or any text.' : 'Take over a list of places from a CSV file.')}</Hint>
+          <Button variant="outline" size="sm" onClick={onImport}><FileUp />{t(host.ai ? 'Import places' : 'Import CSV')}</Button>
         </Section>
         <Section title={t('Fields')}>
           <Hint>{t('Every place of this collection has these fields. Empty ones are not shown.')}</Hint>

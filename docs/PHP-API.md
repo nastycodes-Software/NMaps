@@ -53,6 +53,15 @@ add_filter('nmaps_services', function (array $services): array {
 | `geocoder` | The search of a [Photon](https://github.com/komoot/photon) server |
 | `router` | A route of an [OSRM](https://project-osrm.org) server. `{profile}` is `car`, `bike` or `foot`; `{from}` and `{to}` are "longitude,latitude" |
 
+### `nmaps_ai_prompt`
+
+The question to the AI, before it is sent: a `WP_AI_Client_Prompt_Builder` of WordPress. NMaps uses Ollama
+if it is connected, with `qwen3:8b` if that model is installed, and otherwise lets WordPress choose.
+
+```php
+add_filter('nmaps_ai_prompt', fn ($prompt) => $prompt->using_model_preference(['ollama', 'gemma3:12b']));
+```
+
 ## Services
 
 The browser asks these services directly, and they receive its IP address:
@@ -65,5 +74,8 @@ The browser asks these services directly, and they receive its IP address:
 
 "Load only after consent" shows a button first. Mention the services in your privacy policy.
 
-They are free and run by communities, for fair use and without a guarantee. For a site with many
+With AI, your server asks too: the address or the text goes through WordPress to the provider you have
+connected under Settings → Connectors. With Ollama on the same computer it does not leave it.
+
+The services are free and run by communities, for fair use and without a guarantee. For a site with many
 visitors, use servers of your own or of a provider.

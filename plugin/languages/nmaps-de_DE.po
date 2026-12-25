@@ -109,3 +109,27 @@ msgstr "nasty.codes Software"
 #: nmaps.php
 msgid "https://nasty.codes"
 msgstr "https://nasty.codes"
+
+#: app/Ai.php:35
+msgid "AI needs WordPress 7.0 or later and must not be switched off there."
+msgstr "KI braucht WordPress 7.0 oder neuer und darf dort nicht abgeschaltet sein."
+
+#: app/Ai.php:46
+msgid "No AI model answers. Connect a provider under Settings > Connectors."
+msgstr "Kein KI-Modell antwortet. Verbinde einen Anbieter unter Einstellungen > Konnektoren."
+
+#. translators: %s: what the AI provider answered
+#: app/Ai.php:55
+#, php-format
+msgid "The AI did not answer: %s"
+msgstr "Die KI hat nicht geantwortet: %s"
+
+#: app/Ai.php:78
+msgid "The answer of the AI could not be read. Try again."
+msgstr "Die Antwort der KI war nicht lesbar. Versuche es erneut."
+
+#. translators: %d: number of characters
+#: app/Assistant.php:50
+#, php-format
+msgid "The text must have between 1 and %d characters."
+msgstr "Der Text muss zwischen 1 und %d Zeichen haben."

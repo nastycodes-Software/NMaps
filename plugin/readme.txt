@@ -27,6 +27,7 @@ NMaps shows your places on a map that looks like your website: dealers, location
 * Add places by address or by click, and drag them into position.
 * Collections with their own colour, icon and fields, such as opening hours.
 * Import lists from a CSV file. Missing coordinates are looked up.
+* With the AI of WordPress 7.0 or later: read places out of any text, and find addresses that have mistakes or are only described.
 
 = Website =
 
@@ -45,6 +46,7 @@ NMaps sends nothing to its author and does not track anybody. The browser of the
 * **Photon by komoot** finds addresses when somebody searches for one, also in the places editor and for a CSV import. Sent: the address and roughly the visible section. [Service](https://photon.komoot.io), [privacy](https://www.komoot.com/privacy)
 * **FOSSGIS routing** computes a route when somebody asks for one. Sent: start and destination. [Service](https://routing.openstreetmap.de/about.html), [privacy](https://www.fossgis.de/datenschutzerkl%C3%A4rung/)
 * **Google Maps** is only opened when a visitor clicks its link. [Terms](https://policies.google.com/terms), [privacy](https://policies.google.com/privacy)
+* **Your AI provider.** Only when you use a function with AI in the places editor or import places while AI is available. The address or the text is sent through WordPress to the provider that you have connected there. Its terms and privacy policy apply.
 
 With "Load only after consent" the map loads after a click. The filter `nmaps_services` replaces the servers of the first three.
 

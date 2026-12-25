@@ -25,13 +25,15 @@ How NMaps is built, and why. For step-by-step instructions see [DEVELOPMENT.md](
 
 | Class | Concern |
 |-------|---------|
-| `Plugin` | Hooks, translation, and the two filters |
+| `Plugin` | Hooks, translation, and two of the filters |
 | `Store` | Everything that is stored: reads, checks and writes it |
-| `Api` | REST routes for the interface. They only call `Store` |
+| `Api` | REST routes for the interface. They only call `Store` and `Assistant` |
+| `Assistant` | What the AI is asked, and what is kept of its answer |
+| `Ai` | The AI client of WordPress |
 | `Front` | The shortcode |
 | `Admin` | Menu, and the page that shows the interface |
 
-There is no Composer: `nmaps.php` loads the five classes by their name.
+There is no Composer: `nmaps.php` loads the seven classes by their name.
 
 ## Life of a request
 
@@ -43,6 +45,10 @@ after a change of the places, that cache has to be emptied.
 
 **Somebody edits a map.** The interface reads everything at once with `GET /data` and keeps it. Every
 save goes to `/maps`, `/places` or `/collections`, and answers with the stored version.
+
+**Somebody uses AI.** `/ai/places` turns a text into rows, which then go through the same import as a CSV
+file. `/ai/address` returns better searches for an address. The model never gives coordinates: those
+come from the geocoder, and details that the text does not contain are dropped. Neither route stores anything.
 
 The REST routes exist for the interface only. They are not listed in the index of WordPress and may
 change with every version.

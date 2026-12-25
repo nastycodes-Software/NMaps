@@ -65,6 +65,30 @@ msgstr ""
 msgid "You are not allowed to open NMaps."
 msgstr ""
 
+#: app/Ai.php:35
+msgid "AI needs WordPress 7.0 or later and must not be switched off there."
+msgstr ""
+
+#: app/Ai.php:46
+msgid "No AI model answers. Connect a provider under Settings > Connectors."
+msgstr ""
+
+#. translators: %s: what the AI provider answered
+#: app/Ai.php:55
+#, php-format
+msgid "The AI did not answer: %s"
+msgstr ""
+
+#: app/Ai.php:78
+msgid "The answer of the AI could not be read. Try again."
+msgstr ""
+
+#. translators: %d: number of characters
+#: app/Assistant.php:50
+#, php-format
+msgid "The text must have between 1 and %d characters."
+msgstr ""
+
 #. translators: %d: number of the map in the shortcode
 #: app/Front.php:23
 #, php-format

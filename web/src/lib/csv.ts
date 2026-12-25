@@ -51,3 +51,16 @@ export function isMatch(address: string, found: string): boolean {
   const place = /\b\d{4,5}\b/.exec(wanted.replace(/^[^,]*,/, ''))?.[0] ?? wanted.split(',').at(-1)!.trim();
   return label.includes(street) && label.includes(place);
 }
+
+/** A long text in parts of at most `size` characters, cut between paragraphs, else lines, so that no entry is torn apart. */
+export function portions(text: string, size: number): string[] {
+  const parts: string[] = [];
+  let rest = text.trim();
+  while (rest.length > size) {
+    const head = rest.slice(0, size);
+    const cut = [head.lastIndexOf('\n\n'), head.lastIndexOf('\n'), head.lastIndexOf(' ')].find((at) => at > size / 4) ?? size;
+    parts.push(rest.slice(0, cut).trim());
+    rest = rest.slice(cut).trim();
+  }
+  return rest ? [...parts, rest] : parts;
+}

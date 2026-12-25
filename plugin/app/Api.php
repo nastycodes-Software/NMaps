@@ -21,6 +21,11 @@ final class Api
             'collections' => Store::collections(),
             'places' => Store::places(hiddenToo: true),
         ]);
+        $route('/ai/address', 'POST', static fn (\WP_REST_Request $request): array|\WP_Error => Assistant::address((string) $request['text']));
+        $route('/ai/places', 'POST', static fn (\WP_REST_Request $request): array|\WP_Error => Assistant::places(
+            (string) $request['text'],
+            array_slice(array_map(sanitize_text_field(...), array_values(array_filter((array) $request['fields'], is_string(...)))), 0, 20),
+        ));
         foreach ([
             'maps' => [Store::MAP, Store::saveMap(...)],
             'places' => [Store::PLACE, Store::savePlace(...)],
