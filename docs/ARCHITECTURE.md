@@ -29,6 +29,7 @@ How NMaps is built, and why. For step-by-step instructions see [DEVELOPMENT.md](
 | `Store` | Everything that is stored: reads, checks and writes it |
 | `Api` | REST routes for the interface. They only call `Store` and `Assistant` |
 | `Assistant` | What the AI is asked, and what is kept of its answer |
+| `Updater` | New versions from the releases on GitHub, which WordPress installs |
 | `Ai` | The AI client of WordPress |
 | `Front` | The shortcode |
 | `Admin` | Menu, and the page that shows the interface |

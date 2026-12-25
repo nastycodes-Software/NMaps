@@ -106,5 +106,12 @@ There are no tests of the interface yet. Before a release, click through this on
    The dialog behind the version at the bottom of the interface shows the number of this build and its
    commit.
 
+Every website with NMaps then offers the new version, because `app/Updater.php` reads the
+newest release: its tag has to be `v<version>`, and its ZIP `nmaps-<version>.zip`. A plugin folder that
+is a link, as in development, is not replaced.
+
+WordPress.org does not allow updates from elsewhere. Before a submission there, remove that class and
+the header `Update URI` in `nmaps.php`.
+
 `.wordpress-org` contains the icons, banners and screenshots for the page on WordPress.org. They are not
 part of the ZIP. `readme.txt` has the captions of the screenshots.

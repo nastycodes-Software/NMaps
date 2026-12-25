@@ -4,7 +4,7 @@ Tags: map, store locator, dealers, openstreetmap, directions
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,7 +14,7 @@ Maps in your own style, with your own places: dealers, locations or anything els
 
 NMaps shows your places on a map that looks like your website: dealers, locations or anything else. It needs no account and no API key.
 
-**Version 0.1.0 is a preview.** Try it on a copy of your site first.
+**Version 0.1.1 is a preview.** Try it on a copy of your site first.
 
 = Maps =
 
@@ -40,13 +40,14 @@ NMaps shows your places on a map that looks like your website: dealers, location
 
 == External services ==
 
-NMaps sends nothing to its author and does not track anybody. The browser of the visitor asks these services directly, and they receive its IP address:
+NMaps sends nothing to its author and does not track anybody. The browser of the visitor asks the first four services directly, and they receive its IP address:
 
 * **OpenFreeMap** delivers the map when it is shown. Sent: the section of the map. [Terms](https://openfreemap.org/tos/), [privacy](https://openfreemap.org/privacy/)
 * **Photon by komoot** finds addresses when somebody searches for one, also in the places editor and for a CSV import. Sent: the address and roughly the visible section. [Service](https://photon.komoot.io), [privacy](https://www.komoot.com/privacy)
 * **FOSSGIS routing** computes a route when somebody asks for one. Sent: start and destination. [Service](https://routing.openstreetmap.de/about.html), [privacy](https://www.fossgis.de/datenschutzerkl%C3%A4rung/)
 * **Google Maps** is only opened when a visitor clicks its link. [Terms](https://policies.google.com/terms), [privacy](https://policies.google.com/privacy)
 * **Your AI provider.** Only when you use a function with AI in the places editor or import places while AI is available. The address or the text is sent through WordPress to the provider that you have connected there. Its terms and privacy policy apply.
+* **GitHub.** When an administrator opens the dialog with the version, and twice a day together with the updates of other plugins, your server asks github.com for the newest release of NMaps, and downloads it when you install it. GitHub receives the IP address of your server. [Terms](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service), [privacy](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
 
 With "Load only after consent" the map loads after a click. The filter `nmaps_services` replaces the servers of the first three.
 
@@ -89,6 +90,10 @@ No. A place with "Visible on maps" switched off is not part of the page. Everyth
 5. All maps, in dark mode.
 
 == Changelog ==
+
+= 0.1.1 =
+* New versions can be installed from the dialog behind the version, and under Plugins.
+* Find addresses and read places with the AI of WordPress.
 
 = 0.1.0 =
 * First version.

@@ -91,6 +91,7 @@ final class Admin
             'ai' => Ai::available(),
             'version' => NMAPS_VERSION,
             ...(current_user_can('manage_options') ? ['system' => ['wordpress' => get_bloginfo('version'), 'php' => PHP_VERSION]] : []),
+            'update' => Updater::config(),
         ];
     }
 }

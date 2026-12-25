@@ -14,6 +14,7 @@ final class Plugin
         add_action('rest_api_init', [Api::class, 'register']);
         Front::register();
         Admin::register();
+        Updater::register();
     }
 
     /** One German file for de_DE, de_AT, de_CH and their formal variants. */

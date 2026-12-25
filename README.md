@@ -8,7 +8,7 @@
 Maps for WordPress in your own style, with your own places: dealers, locations or anything else.
 A visual editor, search, filters and route planning, embedded with one shortcode.
 
-> **Version 0.1.0 is a preview.** Try it on a copy of your site first.
+> **Version 0.1.1 is a preview.** Try it on a copy of your site first.
 > [What works and what is missing](docs/ROADMAP.md)
 
 ## What it does
@@ -47,14 +47,17 @@ Requires PHP 8.2 and WordPress 6.6, or later. Download the ZIP of a
 Node 20 and the PHP extension `zip`:
 
 ```bash
-bin/build.sh        # creates build/nmaps-0.1.0.zip
+bin/build.sh        # creates build/nmaps-0.1.1.zip
 ```
 
 Upload it under Plugins → Add New, activate it, and open **NMaps**. Or with WP-CLI:
 
 ```bash
-wp plugin install build/nmaps-0.1.0.zip --activate
+wp plugin install build/nmaps-0.1.1.zip --activate
 ```
+
+New versions appear in NMaps itself: open the dialog behind the version at the bottom and choose
+**Install**. They are listed under Plugins as well.
 
 The browser of the visitor loads the map from [external services](docs/PHP-API.md#services), which
 receive its IP address. Mention them in your privacy policy.
